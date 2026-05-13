@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skhosi Construction</title>
+
+<style>
+
+:root{
+--gold:#c5a059;
+--navy-glass:rgba(15,23,42,0.85);
+--liquid-glass:rgba(255,255,255,0.05);
+--white:#ffffff;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scrollbar-width:thin;
+scrollbar-color:var(--gold) #0f172a;
+}
+
+html,
+body{
+background:#000;
+overflow-x:hidden;
+overflow-y:scroll;
+font-family:'Segoe UI',sans-serif;
+color:white;
+scroll-behavior:smooth;
+}
+
+/* =============================
+VISIBLE SCROLLBAR
+============================= */
+
+::-webkit-scrollbar{
+width:12px;
+}
+
+::-webkit-scrollbar-track{
+background:#0f172a;
+}
+
+::-webkit-scrollbar-thumb{
+background:var(--gold);
+border-radius:10px;
+border:2px solid #0f172a;
+}
+
+::-webkit-scrollbar-thumb:hover{
+background:#d6b06a;
+}
+
+img{
+max-width:100%;
+display:block;
+}
+
+/* =============================
+SCROLL TIMELINE
+============================= */
+
+.scroll-timeline{
+height:600vh;
+}
+
+.viewport{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100vh;
+perspective:2000px;
+overflow:hidden;
+}
+
+/* =============================
+LAYERS
+============================= */
+
+.zoom-layer{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+display:flex;
+justify-content:center;
+align-items:center;
+will-change:transform, opacity;
+pointer-events:none;
+transition:opacity 0.5s ease;
+}
+
+.full-bg{
+width:100vw;
+height:100vh;
+background-size:cover;
+background-position:center;
+background-repeat:no-repeat;
+pointer-events:auto;
+position:relative;
+display:flex;
+flex-direction:column;
+justify-content:center;
+transition:transform 0.15s ease-out;
+}
+
+/* =============================
+BACKGROUNDS
+============================= */
+
+.p1{
+background-image:url('https://www.image2url.com/r2/default/images/1777991078288-627f59c9-7fb6-4b44-bd55-4e92a36391c5.jpeg');
+}
+
+.p2{
+background-image:
+linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.2)),
+url('https://www.image2url.com/r2/default/images/1777991167120-4e95ef02-390d-4b65-88e9-b0053676c724.jpeg');
+
+justify-content:space-between;
+padding:120px 0 50px 0;
+}
+
+.p6{
+background-image:url('https://www.image2url.com/r2/default/images/1777989851715-7a43f3c9-0c59-4e81-a4aa-38ca0847a196.jpeg');
+}
+
+/* =============================
+HEADER
+============================= */
+
+header{
+position:absolute;
+top:0;
+width:100%;
+padding:15px;
+display:flex;
+flex-direction:column;
+align-items:flex-start;
+z-index:100;
+}
+
+/* LOGO */
+
+.brand-logo{
+display:flex;
+align-items:center;
+gap:10px;
+margin-left:10px;
+color:var(--gold);
+font-weight:700;
+letter-spacing:2px;
+text-transform:uppercase;
+font-size:0.9rem;
+}
+
+.brand-logo img{
+width:40px;
+height:50px;
+}
+
+/* NAV */
+
+nav{
+width:100%;
+display:flex;
+justify-content:center;
+gap:18px;
+margin-top:10px;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+font-size:0.7rem;
+letter-spacing:2px;
+font-weight:700;
+text-transform:uppercase;
+cursor:pointer;
+}
+
+/* BUTTON */
+
+.cta-btn{
+background:var(--gold);
+padding:10px 22px;
+color:white;
+border:none;
+border-radius:6px;
+font-size:0.72rem;
+font-weight:bold;
+margin-top:15px;
+align-self:center;
+cursor:pointer;
+}
+
+/* =============================
+INFO CARD
+============================= */
+
+.info-card{
+background:var(--navy-glass);
+backdrop-filter:blur(12px);
+padding:22px;
+border-radius:18px;
+width:90%;
+max-width:380px;
+margin:auto;
+border:1px solid rgba(255,255,255,0.1);
+box-shadow:0 15px 35px rgba(0,0,0,0.4);
+}
+
+.info-card h2{
+color:var(--gold);
+margin-bottom:15px;
+font-size:1.2rem;
+text-transform:uppercase;
+}
+
+.info-card p{
+line-height:1.7;
+font-size:0.85rem;
+}
+
+/* TAGS */
+
+.services-tags{
+display:flex;
+flex-wrap:wrap;
+gap:8px;
+margin-top:20px;
+}
+
+.tag{
+background:var(--gold);
+padding:6px 12px;
+font-size:0.6rem;
+font-weight:800;
+border-radius:3px;
+}
+
+/* =============================
+HERO TITLES
+============================= */
+
+.hero-title{
+position:absolute;
+right:5%;
+font-size:3.5rem;
+font-weight:900;
+line-height:0.8;
+text-align:right;
+text-transform:uppercase;
+color:rgba(255,255,255,0.92);
+pointer-events:none;
+}
+
+.hero-title span{
+display:block;
+font-size:1.1rem;
+font-weight:300;
+}
+
+/* PORTFOLIO */
+
+.p1 .hero-title{
+bottom:14%;
+}
+
+/* TOUCH */
+
+.p6 .hero-title{
+bottom:20%;
+}
+
+/* =============================
+CONTACT INFO
+============================= */
+
+.contact-info{
+position:absolute;
+bottom:20px;
+left:5%;
+font-size:0.7rem;
+line-height:1.8;
+}
+
+.contact-info span{
+color:var(--gold);
+font-weight:bold;
+}
+
+/* =============================
+SERVICES
+============================= */
+
+.expert-container{
+width:100%;
+text-align:center;
+padding:0 10px;
+}
+
+.services-label{
+font-size:0.7rem;
+letter-spacing:5px;
+text-transform:uppercase;
+color:var(--gold);
+margin-bottom:20px;
+font-weight:600;
+}
+
+.motion-stage{
+width:100%;
+overflow:hidden;
+display:flex;
+justify-content:flex-start;
+}
+
+.motion-track{
+display:flex;
+gap:10px;
+width:max-content;
+animation:infiniteScroll 25s linear infinite;
+}
+
+/* ENDLESS LOOP */
+
+@keyframes infiniteScroll{
+
+0%{
+transform:translateX(0);
+}
+
+100%{
+transform:translateX(calc(-50% - 5px));
+}
+
+}
+
+.glass-card{
+min-width:120px;
+height:190px;
+background:var(--liquid-glass);
+backdrop-filter:blur(30px);
+border:1px solid rgba(255,255,255,0.2);
+border-radius:20px;
+padding:8px;
+display:flex;
+flex-direction:column;
+align-items:center;
+}
+
+.glass-card img{
+width:100%;
+height:75%;
+object-fit:cover;
+border-radius:14px;
+margin-bottom:10px;
+}
+
+.glass-card h3{
+font-size:0.55rem;
+color:var(--gold);
+letter-spacing:1px;
+text-transform:uppercase;
+}
+
+/* =============================
+MODAL
+============================= */
+
+#quoteModal{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.85);
+display:none;
+justify-content:center;
+align-items:center;
+z-index:9999;
+padding:20px;
+}
+
+.modal-box{
+background:#0f172a;
+padding:25px;
+border-radius:20px;
+width:100%;
+max-width:400px;
+position:relative;
+}
+
+.close-modal{
+position:absolute;
+top:10px;
+right:18px;
+color:var(--gold);
+font-size:30px;
+cursor:pointer;
+}
+
+.modal-box h2{
+color:var(--gold);
+margin-bottom:20px;
+}
+
+.modal-box input,
+.modal-box textarea{
+width:100%;
+padding:12px;
+margin-bottom:12px;
+background:rgba(255,255,255,0.05);
+border:1px solid rgba(255,255,255,0.15);
+color:white;
+border-radius:6px;
+outline:none;
+}
+
+.modal-box button{
+width:100%;
+background:var(--gold);
+color:white;
+border:none;
+padding:14px;
+border-radius:6px;
+font-weight:bold;
+cursor:pointer;
+}
+
+/* =============================
+DESKTOP
+============================= */
+
+@media(min-width:769px){
+
+header{
+padding:30px 50px;
+flex-direction:row;
+justify-content:space-between;
+align-items:center;
+}
+
+.brand-logo{
+margin-left:0;
+font-size:1rem;
+}
+
+nav{
+width:auto;
+margin-top:0;
+}
+
+.cta-btn{
+margin-top:0;
+align-self:auto;
+}
+
+.info-card{
+padding:40px;
+max-width:420px;
+margin-left:8%;
+}
+
+.hero-title{
+font-size:clamp(2.5rem,10vw,9rem);
+}
+
+.p1 .hero-title{
+bottom:8%;
+}
+
+.p6 .hero-title{
+bottom:8%;
+}
+
+.glass-card{
+min-width:160px;
+height:240px;
+}
+
+}
+
+/* =============================
+SMALL PHONES
+============================= */
+
+@media(max-width:480px){
+
+.hero-title{
+font-size:3rem;
+}
+
+.p1 .hero-title{
+bottom:16%;
+}
+
+.p6 .hero-title{
+bottom:22%;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="scroll-timeline"></div>
+
+<div class="viewport">
+
+<header>
+
+<div class="brand-logo">
+<img src="https://www.image2url.com/r2/default/images/1777718125324-1432fdc1-4114-4844-a3b1-7e70ac4f658a.png">
+<span>Construction</span>
+</div>
+
+<nav>
+<a onclick="scrollToLayer(0)">Home</a>
+<a onclick="scrollToLayer(1)">About</a>
+<a onclick="scrollToLayer(2)">Contact</a>
+</nav>
+
+<button class="cta-btn" onclick="toggleModal()">
+GET A QUOTE
+</button>
+
+</header>
+
+<!-- MODAL -->
+
+<div id="quoteModal">
+
+<div class="modal-box">
+
+<span class="close-modal" onclick="toggleModal()">&times;</span>
+
+<h2>Get A Quote</h2>
+
+<form onsubmit="event.preventDefault(); alert('Sent!'); toggleModal();">
+
+<input type="text" placeholder="Name" required>
+
+<input type="email" placeholder="Email" required>
+
+<textarea rows="4" placeholder="Project Details"></textarea>
+
+<button type="submit">Submit</button>
+
+</form>
+
+</div>
+
+</div>
+
+<!-- LAYER 1 -->
+
+<div class="zoom-layer">
+
+<div class="full-bg p1">
+
+<div class="info-card">
+
+<h2>Our Commitment</h2>
+
+<p>
+We are committed to delivering high-quality construction services with professionalism, reliability, and attention to detail.
+</p>
+
+<div class="services-tags">
+<div class="tag">BUILDING</div>
+<div class="tag">ROOFING</div>
+<div class="tag">TILING</div>
+<div class="tag">AND MORE</div>
+</div>
+
+</div>
+
+<div class="contact-info">
+<div><span>Location:</span> Cape Town, South Africa</div>
+<div><span>Email:</span> skhosiconstructs@gmail.com</div>
+</div>
+
+<div class="hero-title">
+<span>our</span>
+PORTFOLIO
+</div>
+
+</div>
+
+</div>
+
+<!-- LAYER 2 -->
+
+<div class="zoom-layer">
+
+<div class="full-bg p2">
+
+<div class="info-card">
+
+<h2>About Us</h2>
+
+<p>
+Specializing in high-end residential developments that define the Cape Town skyline.
+</p>
+
+<h3 style="margin-top:15px;">20+ Years Experience</h3>
+
+</div>
+
+<div class="expert-container">
+
+<h2 class="services-label">Our Work In Progress</h2>
+
+<div class="motion-stage">
+
+<div class="motion-track">
+
+<div class="glass-card">
+<img src="https://www.image2url.com/r2/default/images/1778584276809-97bc1d9a-c95e-42e6-8f20-008e28cb5c5b.jpeg">
+<h3>Structural</h3>
+</div>
+
+<div class="glass-card">
+<img src="https://www.image2url.com/r2/default/images/1778584413759-890b7359-8db9-44c1-950f-17b9a1c690df.jpeg">
+<h3>Finishes</h3>
+</div>
+
+<div class="glass-card">
+<img src="https://www.image2url.com/r2/default/images/1778584606268-73b316eb-4c08-402e-a91c-d87b3ce3dfce.jpeg">
+<h3>Roofing</h3>
+</div>
+
+<div class="glass-card">
+<img src="https://www.image2url.com/r2/default/images/1778584996578-fcd875d8-9d2a-4063-ab40-f3c24a87390a.jpeg">
+<h3>Architecture</h3>
+</div>
+
+<div class="glass-card">
+<img src="https://www.image2url.com/r2/default/images/1778585139688-3d342e90-b8cc-4b5e-af4f-aa26af3d6c4a.jpeg">
+<h3>Design</h3>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- LAYER 3 -->
+
+<div class="zoom-layer">
+
+<div class="full-bg p6">
+
+<div class="info-card">
+
+<h2>Let's Build Together</h2>
+
+<p>
+Ready to start your next project?
+Our team is standing by to provide
+a professional consultation.
+</p>
+
+<br>
+
+<div><span>Location:</span> Cape Town, South Africa</div>
+<div><span>Email:</span> skhosiconstructs@gmail.com</div>
+<div><span>WhatsApp:</span> +27 71 061 2824</div>
+
+</div>
+
+<div class="hero-title">
+<span>get in</span>
+TOUCH
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+/* =============================
+MODAL
+============================= */
+
+function toggleModal(){
+
+const modal = document.getElementById('quoteModal');
+
+if(modal.style.display === 'flex'){
+
+modal.style.display = 'none';
+document.body.style.overflow = 'auto';
+
+}else{
+
+modal.style.display = 'flex';
+document.body.style.overflow = 'hidden';
+
+}
+
+}
+
+window.onclick = function(event){
+
+const modal = document.getElementById('quoteModal');
+
+if(event.target == modal){
+toggleModal();
+}
+
+}
+
+/* =============================
+SCROLL TO LAYER
+============================= */
+
+function scrollToLayer(index){
+
+const totalHeight =
+document.documentElement.scrollHeight - window.innerHeight;
+
+const layersCount =
+document.querySelectorAll('.zoom-layer').length;
+
+const targetScroll =
+(index / (layersCount - 1)) * totalHeight;
+
+window.scrollTo({
+top: targetScroll,
+behavior: 'smooth'
+});
+
+}
+
+/* =============================
+ZOOM EFFECT
+============================= */
+
+const layers = document.querySelectorAll('.zoom-layer');
+const header = document.querySelector('header');
+
+window.addEventListener('scroll', () => {
+
+const scrollY = window.pageYOffset;
+
+const maxScroll =
+document.body.offsetHeight - window.innerHeight;
+
+const scrollPercent = scrollY / maxScroll;
+
+header.style.opacity = 1 - (scrollPercent * 10);
+
+header.style.pointerEvents =
+scrollPercent > 0.1 ? 'none' : 'auto';
+
+layers.forEach((layer, index) => {
+
+const layerPoint = index / (layers.length - 1);
+
+const distance = scrollPercent - layerPoint;
+
+let zPos = distance * 5500;
+
+let opacity = 1 - Math.abs(distance * 4);
+
+layer.style.transform = `translateZ(${zPos}px)`;
+
+layer.style.opacity = opacity > 0 ? opacity : 0;
+
+if(Math.abs(distance) < 0.08){
+
+layer.classList.add('active');
+
+}else{
+
+layer.classList.remove('active');
+
+}
+
+});
+
+});
+
+/* =============================
+PARALLAX
+============================= */
+
+document.addEventListener('mousemove', (e) => {
+
+if(window.innerWidth < 768) return;
+
+const rotX = (window.innerHeight / 2 - e.pageY) / 50;
+
+const rotY = (window.innerWidth / 2 - e.pageX) / 50;
+
+const activeBg =
+document.querySelector('.zoom-layer.active .full-bg');
+
+if(activeBg){
+
+activeBg.style.transform =
+`rotateX(${rotX}deg)
+rotateY(${rotY}deg)
+scale(1.08)`;
+
+}
+
+});
+
+window.dispatchEvent(new Event('scroll'));
+
+</script>
+
+</body>
+</html>
